@@ -6,6 +6,7 @@ use bindgen::Builder;
 fn main() {
     let out_path = PathBuf::from(env::var("OUT_DIR").unwrap()).join("bindings.rs");
 
+    println!("cargo:rustc-link-search=native=bind9-tests/lib/");
     println!("cargo:rustc-link-lib=dns");
     println!("cargo:rustc-link-lib=isc");
     println!("cargo:rustc-link-lib=atomic");
@@ -21,5 +22,8 @@ fn main() {
 fn get_bindings_builder() -> Builder {
     bindgen::Builder::default()
         .header("wrapper.h")
+        .clang_arg("-I../bind9/lib/dns/include")
+        .clang_arg("-I../bind9/lib/isc/include")
+        .clang_arg("-I./include")
         .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
 }

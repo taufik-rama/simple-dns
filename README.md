@@ -10,3 +10,25 @@ Provides DNS packet parsing and building
 
 # Simple-mdns
 Provides MDNS and Service Discovery utilities
+
+# Building
+
+```shell
+# Clone this repository
+$ git clone {this-repository}
+
+# Then initialize & update the submodule `bind9`
+$ git submodule init && git submodule update
+```
+
+# Running tests (`bind9-tests`)
+
+Some compiled objects & includes are provided on `include/` and `lib/` directories, though it might cause issues for other platform since
+I compiled those on my machine -- for reproducible builds then the `bind9` needs to be re-built for your architecture
+
+Running the Cargo test can be done via
+
+```shell
+# Library path so that the executable can find the `libdns` & `libisc`
+$ LD_LIBRARY_PATH=${PWD}/bind9-tests/lib cargo test
+```
