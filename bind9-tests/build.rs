@@ -21,5 +21,8 @@ fn main() {
 fn get_bindings_builder() -> Builder {
     bindgen::Builder::default()
         .header("wrapper.h")
+        .clang_arg("-I../bind9/lib/dns/include")
+        .clang_arg("-I../bind9/lib/isc/include")
+        .clang_arg("-I./include")
         .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
 }

@@ -10,3 +10,13 @@ Provides DNS packet parsing and building
 
 # Simple-mdns
 Provides MDNS and Service Discovery utilities
+
+# Building
+
+```shell
+# Clone this repository
+$ git clone {this-repository}
+
+# Then initialize & update the submodule `bind9`
+$ git submodule init && git submodule update
+```
